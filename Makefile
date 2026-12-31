@@ -34,6 +34,7 @@ format-check: ## Fail when formatting differs from the one authority
 text-check: ## Fail on characters that mark machine drafting
 	@# Named through bash rather than executed directly: a checkout on a
 	@# filesystem that cannot record an executable bit still runs this.
+	bash scripts/check-text-characters.test.sh
 	bash scripts/check-text-characters.sh .
 
 schema-check: ## Fail when the generated schema section is stale

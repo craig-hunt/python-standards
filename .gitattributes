@@ -1,0 +1,4 @@
+# Bash rejects a carriage return at the end of a line, so a shell script
+# checked out with CRLF, as core.autocrlf=true does on Windows, fails at its
+# first set command.
+*.sh text eol=lf
