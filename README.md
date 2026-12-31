@@ -143,7 +143,7 @@ Every suppression in this repository names its reason. A reader who disagrees ca
 
 `make verify` runs lint, format, the text-character gate and the suite. CI runs the same commands rather than inlining its own, because a workflow that inlines drifts from what anybody runs locally and the drift stays invisible until CI fails on something that passed.
 
-The text-character gate fails on characters that mark machine drafting: the em-dash, the invisible space family, curly quotes, the ellipsis character. It is invoked as `bash scripts/...` rather than executed directly, because a checkout on a filesystem that cannot record an executable bit still has to run it.
+The text-character gate fails on characters that mark machine drafting: the em-dash, the invisible space family, curly quotes, the ellipsis character. It also fails on a NUL and on bytes that are not UTF-8. It reads the whole of each file it selects, so a curly quote in a string literal or in test data fails it as surely as one in a comment. `scripts/check-text-characters.sh` lists the file kinds it selects and the generated directories it skips; any other file goes unchecked. Its own test suite runs first, and it needs bash with GNU grep, sed and find. It is invoked as `bash scripts/...` rather than executed directly, because a checkout on a filesystem that cannot record an executable bit still has to run it.
 
 ---
 

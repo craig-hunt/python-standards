@@ -36,7 +36,9 @@ jobs:
         run: ruff format --check pythonstandards tests scripts
 
       - name: Text characters
-        run: bash scripts/check-text-characters.sh .
+        run: |
+          bash scripts/check-text-characters.test.sh
+          bash scripts/check-text-characters.sh .
 
       - name: Schema is current
         run: |
